@@ -10,11 +10,10 @@ export const MapManager = {
         zoomControl: false
     }).setView(DEFAULT_CENTER, 14);
 
-    // 2. Add Dark Mode tile layer (CartoDB Dark Matter)
-    MapState.tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 20
+    // 2. Add OpenStreetMap tile layer
+    MapState.tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
     }).addTo(MapState.mapInstance);
 
     // 3. Add custom Zoom control at the bottom right
@@ -53,8 +52,8 @@ export const MapManager = {
         MapState.tileLayer.setUrl('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}');
         MapState.tileLayer.options.attribution = 'Map data &copy; Google';
     } else {
-        MapState.tileLayer.setUrl('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png');
-        MapState.tileLayer.options.attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+        MapState.tileLayer.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+        MapState.tileLayer.options.attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
     }
   }
 };

@@ -15,6 +15,7 @@ import { RouteCardComponent } from './components/RouteCardComponent.js';
 import { ContactComponent } from './components/ContactComponent.js';
 import { HistoryComponent } from './components/HistoryComponent.js';
 import { translatePage, getTranslation, getCurrentLanguage } from './i18n/i18n.js';
+import { mount as mountChat } from './chat/ChatWidget.js';
 
 // DOM Element cache references
 let sourceInput, destInput, sourceSuggestions, destSuggestions;
@@ -50,6 +51,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. Register Event Handlers
     setupEventHandlers();
+
+    // 6. Mount AI Chat Widget (independent module — does not affect map or routing)
+    mountChat();
 
     // 6. Language Dropdown binding
     const langSelect = document.getElementById('language-select');

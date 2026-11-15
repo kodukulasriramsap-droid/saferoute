@@ -16,57 +16,52 @@ const app = express();
 
 // Middleware Setup
 app.use(cors({
-  origin: '*',
+  origin: process.env.CORS_ORIGIN || '*',
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '512kb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
 
-// Static Client Folder Serving - serve the frontend/dist or frontend folder
+// Static Client Folder Serving — prefer built dist, fall back to source folder
 const distPath = path.join(__dirname, '../../frontend/dist');
 const devPath = path.join(__dirname, '../../frontend');
 const staticPath = fs.existsSync(distPath) ? distPath : devPath;
 app.use(express.static(staticPath));
 
-// Also serve root-level files (css, js folders for the root index.html)
+// Also serve root-level css/js folders for the root index.html
 const rootPath = path.join(__dirname, '../..');
 app.use('/css', express.static(path.join(rootPath, 'css')));
 app.use('/js', express.static(path.join(rootPath, 'js')));
 
-
-// API routes mount
+// API routes
 app.use('/api/v1', apiRouter);
 
-// Spectator route redirection fallback to index.html
+// Root /health redirect
+app.get('/health', (req, res) => res.redirect('/api/v1/health'));
+
+// Spectator route — serve SPA index
 app.get('/spectator', (req, res) => {
   const indexPath = path.join(staticPath, 'index.html');
   res.sendFile(indexPath, (err) => {
-    if (err) {
-      res.status(404).json({ status: 'error', message: 'index.html not found' });
-    }
+    if (err) res.status(404).json({ status: 'error', message: 'index.html not found' });
   });
 });
 
-// Catch-all fallback for SPA routing
+// Catch-all SPA fallback
 app.get('*', (req, res, next) => {
-  // Don't intercept API routes
-  if (req.path.startsWith('/api/')) {
-    return next();
-  }
+  if (req.path.startsWith('/api/')) return next();
   const indexPath = path.join(staticPath, 'index.html');
   res.sendFile(indexPath, (err) => {
-    if (err) {
-      next(); // Let error handler deal with it
-    }
+    if (err) next();
   });
 });
 
-// Error handling
+// Global error handler
 app.use(errorHandler);
 
-// Start listening
+// Start server
 app.listen(config.port, () => {
   logger.info(`Server listening on port ${config.port} in ${config.env} mode`);
   logger.info(`Serving static client files from: ${staticPath}`);
