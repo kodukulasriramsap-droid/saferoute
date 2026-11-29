@@ -1,3 +1,5 @@
+import { API_BASE } from '../config/api.js';
+
 /**
  * ChatController.js — SafePath FAQ Chatbot Controller
  *
@@ -25,7 +27,7 @@ export async function submitSupportRequest({ name, email, subject, description }
     if (!description?.trim()) return { ok: false, message: 'Please describe your issue.' };
 
     try {
-        const response = await fetch('/api/v1/support', {
+        const response = await fetch(`${API_BASE}/api/v1/support`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

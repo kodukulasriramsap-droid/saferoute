@@ -1,3 +1,5 @@
+import { API_BASE } from '../config/api.js';
+
 const RECENT_SEARCHES_KEY = 'safepath_recent_searches';
 const MAX_RECENT = 8;
 
@@ -36,7 +38,7 @@ export const GeocodingService = {
     const cached = _getFromCache(cacheKey);
     if (cached) return cached;
 
-    const url = `/api/v1/geocode/search?q=${encodeURIComponent(query.trim())}`;
+    const url = `${API_BASE}/api/v1/geocode/search?q=${encodeURIComponent(query.trim())}`;
     const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
@@ -58,7 +60,7 @@ export const GeocodingService = {
     const cached = _getFromCache(cacheKey);
     if (cached) return cached;
 
-    const url = `/api/v1/geocode/reverse?lat=${lat}&lon=${lon}`;
+    const url = `${API_BASE}/api/v1/geocode/reverse?lat=${lat}&lon=${lon}`;
     const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));

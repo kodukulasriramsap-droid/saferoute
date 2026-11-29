@@ -1,6 +1,8 @@
+import { API_BASE } from '../config/api.js';
+
 export const ShareService = {
   async shareJourney(routeId, routes) {
-    const res = await fetch('/api/v1/journeys/share', {
+    const res = await fetch(`${API_BASE}/api/v1/journeys/share`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -13,7 +15,7 @@ export const ShareService = {
   },
 
   async getSharedJourney(id) {
-    const res = await fetch(`/api/v1/journeys/${id}`);
+    const res = await fetch(`${API_BASE}/api/v1/journeys/${id}`);
     if (!res.ok) throw new Error(`Shared journey ${id} not found`);
     const body = await res.json();
     return body.data;

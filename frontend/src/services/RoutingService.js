@@ -1,6 +1,8 @@
+import { API_BASE } from '../config/api.js';
+
 export const RoutingService = {
   async getRoutes(source, destination) {
-    const res = await fetch('/api/v1/routes', {
+    const res = await fetch(`${API_BASE}/api/v1/routes`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -13,7 +15,7 @@ export const RoutingService = {
   },
 
   async getSafetyZones(coordinates) {
-    const res = await fetch('/api/v1/safety/zones', {
+    const res = await fetch(`${API_BASE}/api/v1/safety/zones`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
